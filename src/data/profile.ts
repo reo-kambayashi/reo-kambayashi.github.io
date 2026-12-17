@@ -307,6 +307,26 @@ export const achievementSectionContent = {
 export const achievements: Achievement[] = [
   {
     title: {
+      ja: 'Kaggle 銀メダル：Biohub - Cell Tracking During Development',
+      en: 'Kaggle Silver Medal: Biohub - Cell Tracking During Development',
+    },
+    period: {
+      ja: '2026年',
+      en: '2026',
+    },
+    detail: {
+      ja: '82位 / 3,947チーム（上位約2.1%）',
+      en: '82nd of 3,947 teams (top 2.1%)',
+    },
+    href: 'https://www.kaggle.com/competitions/biohub-cell-tracking-during-development',
+    certificateImage: 'kaggleBiohub',
+    certificateAlt: {
+      ja: 'Kaggle 銀メダルの証明書（Biohub - Cell Tracking During Development）',
+      en: 'Kaggle silver medal certificate (Biohub - Cell Tracking During Development)',
+    },
+  },
+  {
+    title: {
       ja: 'Kaggle 銀メダル：The Pokémon Company - PTCG AI Battle Challenge Simulation',
       en: 'Kaggle Silver Medal: The Pokémon Company - PTCG AI Battle Challenge Simulation',
     },
@@ -319,6 +339,11 @@ export const achievements: Achievement[] = [
       en: '190th of 6,807 teams (top 2.8%), as a team',
     },
     href: 'https://www.kaggle.com/competitions/pokemon-tcg-ai-battle',
+    certificateImage: 'kagglePtcg',
+    certificateAlt: {
+      ja: 'Kaggle 銀メダルの証明書（The Pokémon Company - PTCG AI Battle Challenge Simulation）',
+      en: 'Kaggle silver medal certificate (The Pokémon Company - PTCG AI Battle Challenge Simulation)',
+    },
   },
   {
     title: {

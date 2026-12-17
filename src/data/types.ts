@@ -34,6 +34,8 @@ export type Achievement = {
   href?: string;
   logoImage?: 'aie';
   logoAlt?: LocalizedText;
+  certificateImage?: 'kaggleBiohub' | 'kagglePtcg';
+  certificateAlt?: LocalizedText;
 };
 
 export type Education = {

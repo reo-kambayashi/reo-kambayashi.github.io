@@ -1,5 +1,9 @@
 import './AchievementsSection.css';
+// Certificate styles (.award-certificate*) are shared with the awards section.
+import './AwardsSection.css';
 import aieLogo from '../../assets/AIE_logo.png';
+import kaggleBiohubCertificate from '../../assets/Kaggle_Biohub_certificate.png';
+import kagglePtcgCertificate from '../../assets/Kaggle_PTCG_certificate.png';
 import {
   achievementSectionContent,
   resolveLocalizedText,
@@ -17,7 +21,11 @@ export default function AchievementsSection({ locale, achievements }: Props) {
   const logoImages = {
     aie: aieLogo,
   };
-  const heading = resolveLocalizedText(achievementSectionContent.heading, locale);
+  const certificateImages = {
+    kaggleBiohub: kaggleBiohubCertificate,
+    kagglePtcg: kagglePtcgCertificate,
+  };
+  const heading =resolveLocalizedText(achievementSectionContent.heading, locale);
   const emptyMessage = resolveLocalizedText(achievementSectionContent.empty, locale);
 
   return (
@@ -38,6 +46,9 @@ export default function AchievementsSection({ locale, achievements }: Props) {
         {achievements.length > 0 ? (
           achievements.map((achievement, index) => {
             const logo = achievement.logoImage ? logoImages[achievement.logoImage] : undefined;
+            const certificate = achievement.certificateImage
+              ? certificateImages[achievement.certificateImage]
+              : undefined;
             const logoAltText = achievement.logoAlt
               ? resolveLocalizedText(achievement.logoAlt, locale)
               : '';
@@ -64,6 +75,20 @@ export default function AchievementsSection({ locale, achievements }: Props) {
                     </p>
                   )}
                 </div>
+                {certificate && (
+                  <div className="award-certificate">
+                    <img
+                      src={assetSrc(certificate)}
+                      alt={
+                        achievement.certificateAlt
+                          ? resolveLocalizedText(achievement.certificateAlt, locale)
+                          : ''
+                      }
+                      width={144}
+                      className="award-certificate-image"
+                    />
+                  </div>
+                )}
                 {logo && (
                   <div className="achievement-logo">
                     <img
