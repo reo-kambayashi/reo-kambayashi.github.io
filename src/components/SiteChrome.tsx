@@ -27,7 +27,7 @@ export default function SiteChrome({ locale, children }: Props) {
 
   return (
     <>
-      <main className="wrap">
+      <div className="wrap">
         <div className="site-nav-shell">
           <div className="language-switcher" role="group" aria-label={languageSwitcherLabel}>
             <div className="language-switcher-inner">
@@ -74,8 +74,8 @@ export default function SiteChrome({ locale, children }: Props) {
             </ul>
           </nav>
         </div>
-        {children}
-      </main>
+        <main>{children}</main>
+      </div>
       <SectionNavEffect />
       <ScrollFadeEffect />
     </>

@@ -13,7 +13,7 @@ export default function SectionNavEffect() {
       })
     );
     const sections = Array.from(
-      document.querySelectorAll<HTMLElement>('main.wrap section[id]')
+      document.querySelectorAll<HTMLElement>('main section[id]')
     ).filter((section) => sectionMap.has(section.id));
 
     if (!links.length || !sections.length) {
