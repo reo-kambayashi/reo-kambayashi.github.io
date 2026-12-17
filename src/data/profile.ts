@@ -335,6 +335,20 @@ export const workHistory: WorkExperience[] = [
       en: 'FUTURE SUMMER INTERNSHIP 2026 Engineer Camp',
     },
   },
+  {
+    period: {
+      ja: '2025年4月-現在',
+      en: 'Apr 2025-Present',
+    },
+    organization: {
+      ja: 'マシンラーニング・ソリューションズ株式会社',
+      en: 'Machine Learning Solutions Inc.',
+    },
+    role: {
+      ja: 'アルバイト（Web アプリケーション開発）',
+      en: 'Part-time (Web application development)',
+    },
+  },
 ];
 
 export const contactSectionContent = {
