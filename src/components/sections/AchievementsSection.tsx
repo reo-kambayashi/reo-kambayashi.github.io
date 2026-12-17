@@ -1,6 +1,4 @@
 import './AchievementsSection.css';
-// Certificate styles (.award-certificate*) are shared with the awards section.
-import './AwardsSection.css';
 import aieLogo from '../../assets/AIE_logo.png';
 import kaggleBiohubCertificate from '../../assets/Kaggle_Biohub_certificate.png';
 import kagglePtcgCertificate from '../../assets/Kaggle_PTCG_certificate.png';
@@ -25,7 +23,7 @@ export default function AchievementsSection({ locale, achievements }: Props) {
     kaggleBiohub: kaggleBiohubCertificate,
     kagglePtcg: kagglePtcgCertificate,
   };
-  const heading =resolveLocalizedText(achievementSectionContent.heading, locale);
+  const heading = resolveLocalizedText(achievementSectionContent.heading, locale);
   const emptyMessage = resolveLocalizedText(achievementSectionContent.empty, locale);
 
   return (
@@ -76,7 +74,7 @@ export default function AchievementsSection({ locale, achievements }: Props) {
                   )}
                 </div>
                 {certificate && (
-                  <div className="award-certificate">
+                  <div className="certificate">
                     <img
                       src={assetSrc(certificate)}
                       alt={
@@ -85,7 +83,7 @@ export default function AchievementsSection({ locale, achievements }: Props) {
                           : ''
                       }
                       width={144}
-                      className="award-certificate-image"
+                      className="certificate-image"
                     />
                   </div>
                 )}

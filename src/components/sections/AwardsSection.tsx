@@ -61,7 +61,7 @@ export default function AwardsSection({ locale, awards }: Props) {
                   )}
                 </div>
                 {certificate && (
-                  <div className="award-certificate">
+                  <div className="certificate">
                     <img
                       src={assetSrc(certificate)}
                       alt={
@@ -70,7 +70,7 @@ export default function AwardsSection({ locale, awards }: Props) {
                           : defaultCertificateAlt
                       }
                       width={144}
-                      className="award-certificate-image"
+                      className="certificate-image"
                     />
                   </div>
                 )}

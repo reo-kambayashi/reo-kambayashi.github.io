@@ -57,24 +57,6 @@
   font-size: 0.85rem;
 }
 
-.award-certificate {
-  width: clamp(6rem, 5vw + 4rem, 9rem);
-  flex-shrink: 0;
-}
-
-.award-certificate-image {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  transition: transform 200ms ease, box-shadow 200ms ease;
-}
-
-.award-certificate-image:hover {
-  transform: scale(1.03);
-  box-shadow: var(--shadow-lg);
-}
-
 .award-empty {
   color: var(--muted);
 }
@@ -88,11 +70,6 @@
 
   .award-detail {
     font-size: 0.91rem;
-  }
-
-  .award-certificate {
-    width: 5.5rem;
-    justify-self: start;
   }
 }
 
