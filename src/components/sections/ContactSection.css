@@ -37,6 +37,10 @@
   transition: opacity 150ms ease;
 }
 
+.contact-link:hover .contact-label {
+  color: var(--text);
+}
+
 .contact-link:hover .contact-icon {
   opacity: 1;
 }

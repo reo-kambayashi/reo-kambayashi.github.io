@@ -20,6 +20,10 @@ import type { LocalizedText, Locale, ContactIcon, ContactIconKey, SiteMeta, Sect
 export const resolveLocalizedText = (text: LocalizedText, locale: Locale) =>
   locale === 'en' ? text.en ?? text.ja : text.ja;
 
+// 'ja' exactly when resolveLocalizedText falls back to Japanese on the English page (same `??` condition).
+export const fallbackLang = (text: LocalizedText, locale: Locale) =>
+  locale === 'en' && text.en == null ? 'ja' : undefined;
+
 export const contactIcons: Record<ContactIconKey, ContactIcon> = {
   mail: {
     type: 'stroke',

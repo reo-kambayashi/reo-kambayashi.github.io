@@ -3,6 +3,7 @@ import yansCertificate from '../../assets/YANS_certificate.png';
 import ipsjCertificate from '../../assets/IPSJ_certificate.png';
 import {
   awardSectionContent,
+  fallbackLang,
   resolveLocalizedText,
   type Award,
   type Locale,
@@ -47,15 +48,20 @@ export default function AwardsSection({ locale, awards }: Props) {
             return (
               <article key={index} className="award-item" data-animate-item>
                 <div className="award-body">
-                  <h3 className="award-title">{resolveLocalizedText(award.title, locale)}</h3>
+                  <h3 className="award-title" lang={fallbackLang(award.title, locale)}>{resolveLocalizedText(award.title, locale)}</h3>
                   {award.targetTitle && (
                     <p className="award-detail">
                       <span className="award-detail-label">{targetLabel}:</span>{' '}
-                      {resolveLocalizedText(award.targetTitle, locale)}
+                      <span lang={fallbackLang(award.targetTitle, locale)}>
+                        {resolveLocalizedText(award.targetTitle, locale)}
+                      </span>
                     </p>
                   )}
                   {award.result && (
-                    <p className="award-detail award-detail--result">
+                    <p
+                      className="award-detail award-detail--result"
+                      lang={fallbackLang(award.result, locale)}
+                    >
                       {resolveLocalizedText(award.result, locale)}
                     </p>
                   )}
