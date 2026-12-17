@@ -342,7 +342,7 @@ export const workHistory: WorkExperience[] = [
     },
     organization: {
       ja: 'マシンラーニング・ソリューションズ株式会社',
-      en: 'Machine Learning Solutions',
+      en: 'Machine Learning Solutions Inc.',
     },
     role: {
       ja: 'アルバイト（Web アプリケーション開発）',
