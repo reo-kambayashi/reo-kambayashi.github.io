@@ -81,7 +81,13 @@ section {
   gap: var(--section-gap);
   padding: var(--section-py) var(--section-px);
   position: relative;
-  scroll-margin-top: 6rem;
+  /* --nav-height is measured by SectionNavEffect, which reads this margin back as its reference line. */
+  scroll-margin-top: calc(var(--nav-height, 4.5rem) + 1.5rem);
+}
+
+/* Sections take focus only so the next Tab continues from the nav target. */
+section[tabindex='-1']:focus {
+  outline: none;
 }
 
 section + section {
@@ -321,6 +327,7 @@ svg {
 }
 
 .site-nav {
+  --nav-link-pad: clamp(0.85rem, 0.6vw + 0.55rem, 1.4rem);
   display: flex;
   order: 1;
   flex: 1;
@@ -329,16 +336,12 @@ svg {
 
 .nav-list {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0;
   padding: 0;
+  /* Links are padded on both sides; pull the first label back to the content edge. */
+  margin-left: calc(var(--nav-link-pad) / -2);
   background: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav-list::-webkit-scrollbar {
-  display: none;
 }
 
 .nav-item {
@@ -355,7 +358,7 @@ svg {
   display: inline-flex;
   align-items: center;
   min-height: 2.6rem;
-  padding: 0 clamp(0.85rem, 0.6vw + 0.55rem, 1.4rem) 0 0;
+  padding: 0 calc(var(--nav-link-pad) / 2);
   transition: color 120ms ease;
   position: relative;
 }
@@ -364,8 +367,8 @@ svg {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: clamp(0.85rem, 0.6vw + 0.55rem, 1.4rem);
+  left: calc(var(--nav-link-pad) / 2);
+  right: calc(var(--nav-link-pad) / 2);
   height: 2px;
   background: var(--accent);
   border-radius: 1px;
@@ -376,6 +379,18 @@ svg {
 .nav-link:hover,
 .nav-link:focus-visible {
   color: var(--text-strong);
+}
+
+.nav-link:focus-visible {
+  /* Draw the ring inside the link so neighbours never cover it, and lift the underline clear of it. */
+  outline-offset: -2px;
+  border-radius: 4px;
+  box-shadow: none;
+  background-size: 0% 1px;
+}
+
+.nav-link:focus-visible::after {
+  bottom: 4px;
 }
 
 .nav-link:hover::after {
@@ -421,14 +436,13 @@ svg {
     order: 1;
   }
 
-  .nav-link {
-    min-height: 2.5rem;
-    padding-right: 0.7rem;
-    font-size: 0.82rem;
+  .site-nav {
+    --nav-link-pad: 0.7rem;
   }
 
-  .nav-link::after {
-    right: 0.7rem;
+  .nav-link {
+    min-height: 2.5rem;
+    font-size: 0.82rem;
   }
 
   .language-link {
