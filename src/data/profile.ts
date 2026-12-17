@@ -53,10 +53,12 @@ export const contactIcons: Record<ContactIconKey, ContactIcon> = {
   },
 };
 
+export const siteUrl = 'https://reo-kambayashi.github.io';
+
 export const siteMeta: SiteMeta = {
   title: {
-    ja: 'Reo Kambayashi',
-    en: 'Reo Kambayashi',
+    ja: '神林励旺 (Reo Kambayashi) | 東北大学 自然言語処理',
+    en: 'Reo Kambayashi (神林励旺) | NLP, Tohoku University',
   },
   description: {
     ja: '神林励旺の研究テーマ、発表、経歴、連絡先をまとめた研究者プロフィールページ',
