@@ -290,6 +290,21 @@ export const achievementSectionContent = {
 export const achievements: Achievement[] = [
   {
     title: {
+      ja: 'Kaggle 銀メダル：The Pokémon Company - PTCG AI Battle Challenge Simulation',
+      en: 'Kaggle Silver Medal: The Pokémon Company - PTCG AI Battle Challenge Simulation',
+    },
+    period: {
+      ja: '2026年',
+      en: '2026',
+    },
+    detail: {
+      ja: '190位 / 6,807チーム（上位約2.8%）、チームで参加',
+      en: '190th of 6,807 teams (top 2.8%), as a team',
+    },
+    href: 'https://www.kaggle.com/competitions/pokemon-tcg-ai-battle',
+  },
+  {
+    title: {
       ja: '東北大学 人工知能エレクトロニクス卓越大学院プログラム（AIE） 採択',
       en: 'Admitted to Tohoku University WISE Program for AI Electronics (AIE)',
     },
