@@ -1,0 +1,72 @@
+import { Fragment } from 'react';
+import './PublicationsSection.css';
+import {
+  publicationSectionContent,
+  resolveLocalizedText,
+  type Locale,
+  type Publication,
+} from '../../data/profile';
+
+type Props = {
+  locale: Locale;
+  publications: Publication[];
+  selfName?: string;
+};
+
+export default function PublicationsSection({ locale, publications, selfName }: Props) {
+  const heading = resolveLocalizedText(publicationSectionContent.heading, locale);
+  const emptyMessage = resolveLocalizedText(publicationSectionContent.empty, locale);
+  const authorSeparator = resolveLocalizedText(publicationSectionContent.authorSeparator, locale);
+
+  return (
+    <section
+      id="research"
+      className="scroll-fade"
+      aria-labelledby="research-heading"
+      data-animate="fade-up"
+      data-animate-stagger="80"
+      data-animate-translate-y="10px"
+      data-animate-duration="420ms"
+    >
+      <div className="section-header section-header--rule">
+        <h2 id="research-heading">{heading}</h2>
+        <div className="section-rule" aria-hidden="true"></div>
+      </div>
+      <div className="publication-list">
+        {publications.length > 0 ? (
+          publications.map((pub, pubIndex) => (
+            <article className="publication-item" data-animate-item key={pubIndex}>
+              <h3 className="pub-title">{resolveLocalizedText(pub.title, locale)}</h3>
+              <p className="pub-authors">
+                {pub.authors.map((author, index) => (
+                  <Fragment key={index}>
+                    {index > 0 && authorSeparator}
+                    {selfName && author === selfName ? <strong>{author}</strong> : author}
+                  </Fragment>
+                ))}
+              </p>
+              <p className="pub-meta">
+                <span className="pub-venue">{resolveLocalizedText(pub.venue, locale)}</span>
+                {pub.type && <span className="pub-type">{resolveLocalizedText(pub.type, locale)}</span>}
+              </p>
+              {pub.note && <p className="pub-note">{resolveLocalizedText(pub.note, locale)}</p>}
+              {pub.links && pub.links.length > 0 && (
+                <ul className="pub-links">
+                  {pub.links.map((link, linkIndex) => (
+                    <li key={linkIndex}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        {resolveLocalizedText(link.label, locale)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))
+        ) : (
+          <p className="pub-empty">{emptyMessage}</p>
+        )}
+      </div>
+    </section>
+  );
+}
