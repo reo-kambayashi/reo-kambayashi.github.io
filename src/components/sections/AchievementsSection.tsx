@@ -1,5 +1,7 @@
 import './AchievementsSection.css';
 import aieLogo from '../../assets/AIE_logo.png';
+import kaggleBiohubCertificate from '../../assets/Kaggle_Biohub_certificate.png';
+import kagglePtcgCertificate from '../../assets/Kaggle_PTCG_certificate.png';
 import {
   achievementSectionContent,
   resolveLocalizedText,
@@ -16,6 +18,10 @@ type Props = {
 export default function AchievementsSection({ locale, achievements }: Props) {
   const logoImages = {
     aie: aieLogo,
+  };
+  const certificateImages = {
+    kaggleBiohub: kaggleBiohubCertificate,
+    kagglePtcg: kagglePtcgCertificate,
   };
   const heading = resolveLocalizedText(achievementSectionContent.heading, locale);
   const emptyMessage = resolveLocalizedText(achievementSectionContent.empty, locale);
@@ -38,6 +44,9 @@ export default function AchievementsSection({ locale, achievements }: Props) {
         {achievements.length > 0 ? (
           achievements.map((achievement, index) => {
             const logo = achievement.logoImage ? logoImages[achievement.logoImage] : undefined;
+            const certificate = achievement.certificateImage
+              ? certificateImages[achievement.certificateImage]
+              : undefined;
             const logoAltText = achievement.logoAlt
               ? resolveLocalizedText(achievement.logoAlt, locale)
               : '';
@@ -64,6 +73,20 @@ export default function AchievementsSection({ locale, achievements }: Props) {
                     </p>
                   )}
                 </div>
+                {certificate && (
+                  <div className="certificate">
+                    <img
+                      src={assetSrc(certificate)}
+                      alt={
+                        achievement.certificateAlt
+                          ? resolveLocalizedText(achievement.certificateAlt, locale)
+                          : ''
+                      }
+                      width={144}
+                      className="certificate-image"
+                    />
+                  </div>
+                )}
                 {logo && (
                   <div className="achievement-logo">
                     <img
