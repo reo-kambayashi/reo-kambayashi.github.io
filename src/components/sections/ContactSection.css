@@ -64,15 +64,17 @@
   text-decoration: none;
 }
 
-.contact-link--compact {
-  grid-template-columns: 1.1rem max-content;
-  justify-content: start;
-}
-
 .contact-link--compact .contact-value {
   overflow-wrap: normal;
   word-break: normal;
   white-space: nowrap;
+}
+
+/* Unlabeled rows leave the label column empty so values line up with labeled rows. */
+@media (min-width: 641px) {
+  .contact-link--compact .contact-value {
+    grid-column: 3;
+  }
 }
 
 @media (max-width: 640px) {

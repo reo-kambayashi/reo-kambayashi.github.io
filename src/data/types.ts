@@ -54,7 +54,7 @@ export type ContactIcon = {
   strokeWidth?: number;
 };
 
-export type ContactIconKey = 'mail' | 'x';
+export type ContactIconKey = 'mail' | 'x' | 'github' | 'atcoder' | 'kaggle';
 
 export type Contact = {
   label: LocalizedText;
