@@ -4,7 +4,7 @@
 }
 
 .pub-subheading {
-  margin: clamp(1.8rem, 3vw, 2.6rem) 0 0.9rem;
+  margin: 0 0 0.5rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -25,6 +25,11 @@
 }
 
 .pub-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-strong);
   font-size: clamp(1rem, 0.96rem + 0.22vw, 1.18rem);
 }
 
@@ -57,14 +62,10 @@
 }
 
 .pub-type {
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
-  background: var(--accent-light);
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
-  padding: 0.15rem 0.55rem;
-  border-radius: 3px;
   letter-spacing: 0.02em;
 }
 
@@ -88,7 +89,8 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  color: var(--muted);
+  color: var(--accent);
+  background-image: none;
   transition: color 120ms ease;
 }
 
@@ -100,7 +102,7 @@
 }
 
 .pub-links a:hover {
-  color: var(--text-strong);
+  color: var(--accent-strong);
 }
 
 .pub-links a:hover::after {
