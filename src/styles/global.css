@@ -210,7 +210,7 @@ svg {
   border-bottom: 1px solid var(--border);
 }
 
-.js .scroll-fade {
+.scroll-fade.is-armed {
   opacity: 0;
   transform: translate3d(var(--animate-translate-x, 0px), var(--animate-translate-y, 24px), 0)
     scale(var(--animate-scale, 1));
@@ -227,7 +227,7 @@ svg {
   will-change: transform, opacity, filter;
 }
 
-.js .scroll-fade.is-visible {
+.scroll-fade.is-armed.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   filter: blur(0);
@@ -235,8 +235,8 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .scroll-fade,
-  .js .scroll-fade [data-animate-item] {
+  .scroll-fade.is-armed,
+  .scroll-fade.is-armed [data-animate-item] {
     transition: none !important;
     filter: none !important;
     transform: none !important;
@@ -244,7 +244,7 @@ svg {
   }
 }
 
-.js .scroll-fade [data-animate-item] {
+.scroll-fade.is-armed [data-animate-item] {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   transition:
@@ -256,7 +256,7 @@ svg {
       var(--animate-child-delay, 0ms);
 }
 
-.js .scroll-fade.is-visible [data-animate-item] {
+.scroll-fade.is-armed.is-visible [data-animate-item] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
@@ -476,8 +476,8 @@ body::before {
     scroll-behavior: auto;
   }
 
-  .js .scroll-fade,
-  .js .scroll-fade [data-animate-item] {
+  .scroll-fade.is-armed,
+  .scroll-fade.is-armed [data-animate-item] {
     opacity: 1;
     transform: none;
     transition: none;
