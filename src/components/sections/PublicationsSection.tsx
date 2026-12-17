@@ -22,10 +22,10 @@ export default function PublicationsSection({ locale, publications, selfName }: 
 
   const otherHeading = resolveLocalizedText(publicationSectionContent.otherHeading, locale);
 
-  const renderItems = (list: Publication[]) =>
+  const renderItems = (list: Publication[], Title: 'h3' | 'h4' = 'h3') =>
     list.map((pub, pubIndex) => (
       <article className="publication-item" data-animate-item key={pubIndex}>
-        <h3 className="pub-title" lang={fallbackLang(pub.title, locale)}>{resolveLocalizedText(pub.title, locale)}</h3>
+        <Title className="pub-title" lang={fallbackLang(pub.title, locale)}>{resolveLocalizedText(pub.title, locale)}</Title>
         <p className="pub-authors">
           {pub.authors.map((author, index) => (
             <Fragment key={index}>
@@ -87,8 +87,10 @@ export default function PublicationsSection({ locale, publications, selfName }: 
           <p className="pub-empty">{emptyMessage}</p>
         )}
       </div>
-      <h3 className="pub-subheading">{otherHeading}</h3>
-      <div className="publication-list">{renderItems(otherPresentations)}</div>
+      <div className="publication-group">
+        <h3 className="pub-subheading">{otherHeading}</h3>
+        <div className="publication-list">{renderItems(otherPresentations, 'h4')}</div>
+      </div>
     </section>
   );
 }
