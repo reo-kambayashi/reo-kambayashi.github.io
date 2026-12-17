@@ -40,11 +40,13 @@ export type Achievement = {
 
 export type Education = {
   period: LocalizedText;
+  current?: boolean;
   description: LocalizedText;
 };
 
 export type WorkExperience = {
   period: LocalizedText;
+  current?: boolean;
   organization: LocalizedText;
   role?: LocalizedText;
   description?: LocalizedText;
