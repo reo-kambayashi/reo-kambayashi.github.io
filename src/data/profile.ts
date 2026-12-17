@@ -323,6 +323,20 @@ export const educationHistory: Education[] = [
 export const workHistory: WorkExperience[] = [
   {
     period: {
+      ja: '2026年11月-現在',
+      en: 'Nov 2026-Present',
+    },
+    organization: {
+      ja: 'フューチャー株式会社',
+      en: 'Future Corporation',
+    },
+    role: {
+      ja: 'AI戦略推進グループ アルバイト',
+      en: 'Part-time, AIXG (AI strategy group)',
+    },
+  },
+  {
+    period: {
       ja: '2026年8月-2026年9月',
       en: 'Aug 2026-Sep 2026',
     },
