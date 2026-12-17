@@ -12,9 +12,10 @@ export type {
   Publication,
   SectionLink,
   SiteMeta,
+  WorkExperience,
 } from './types';
 
-import type { LocalizedText, Locale, ContactIcon, ContactIconKey, SiteMeta, SectionLink, ProfileSummary, About, Publication, Award, Achievement, Education, Contact } from './types';
+import type { LocalizedText, Locale, ContactIcon, ContactIconKey, SiteMeta, SectionLink, ProfileSummary, About, Publication, Award, Achievement, Education, WorkExperience, Contact } from './types';
 
 export const resolveLocalizedText = (text: LocalizedText, locale: Locale) =>
   locale === 'en' ? text.en ?? text.ja : text.ja;
@@ -66,7 +67,7 @@ export const sectionLinks: SectionLink[] = [
   { href: '#research', label: { ja: '研究発表', en: 'Presentations' } },
   { href: '#awards', label: { ja: '受賞', en: 'Awards' } },
   { href: '#achievements', label: { ja: '実績', en: 'Achievements' } },
-  { href: '#education', label: { ja: '経歴', en: 'Education' } },
+  { href: '#education', label: { ja: '経歴', en: 'Background' } },
   { href: '#contact', label: { ja: '連絡先', en: 'Contact' } },
 ];
 
@@ -273,7 +274,15 @@ export const achievements: Achievement[] = [
 export const educationSectionContent = {
   heading: {
     ja: '経歴',
+    en: 'Background',
+  },
+  educationHeading: {
+    ja: '学歴',
     en: 'Education',
+  },
+  workHeading: {
+    ja: '職歴',
+    en: 'Work Experience',
   },
 };
 
@@ -309,6 +318,9 @@ export const educationHistory: Education[] = [
     },
   },
 ];
+
+// Newest first, like educationHistory.
+export const workHistory: WorkExperience[] = [];
 
 export const contactSectionContent = {
   heading: {

@@ -1,3 +1,15 @@
+.timeline-group {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.timeline-heading {
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.95rem);
+  letter-spacing: 0.06em;
+}
+
 .timeline {
   --timeline-axis: 0.75rem;
   --timeline-marker-size: 0.65rem;
@@ -87,6 +99,13 @@
   font-size: clamp(0.96rem, 0.9rem + 0.2vw, 1.1rem);
   font-weight: 500;
   line-height: 1.7;
+}
+
+.timeline-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.86rem, 0.82rem + 0.12vw, 0.95rem);
+  line-height: 1.6;
 }
 
 @media (max-width: 520px) {

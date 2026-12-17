@@ -41,6 +41,13 @@ export type Education = {
   description: LocalizedText;
 };
 
+export type WorkExperience = {
+  period: LocalizedText;
+  organization: LocalizedText;
+  role?: LocalizedText;
+  description?: LocalizedText;
+};
+
 export type ContactIcon = {
   type: 'stroke' | 'fill';
   d: string;
