@@ -68,7 +68,8 @@ main.wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make main a scroll container and stop the nav from sticking. */
+  overflow: clip;
 }
 
 section {
@@ -267,8 +268,6 @@ svg {
   position: sticky;
   top: 0;
   z-index: 10;
-  max-width: var(--max-width);
-  margin: 0 auto;
   padding: 0 var(--page-gutter);
   backdrop-filter: blur(18px) saturate(1.6);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -376,8 +375,9 @@ svg {
   color: var(--text-strong);
 }
 
-.nav-link:focus-visible {
-  /* Draw the ring inside the link so neighbours never cover it, and lift the underline clear of it. */
+.nav-link:focus-visible,
+.language-link:focus-visible {
+  /* Draw the ring inside the link so neighbours and main's clipped edge never cut it, and lift the underline clear of it. */
   outline-offset: -2px;
   border-radius: 4px;
   box-shadow: none;
