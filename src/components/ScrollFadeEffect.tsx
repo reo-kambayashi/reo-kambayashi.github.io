@@ -194,6 +194,20 @@ export default function ScrollFadeEffect() {
       revealedSections.add(section);
     };
 
+    // Content stays visible without JS; only sections below/above the viewport get hidden to fade in later.
+    const prepareSection = (section: HTMLElement) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        showSectionImmediately(section);
+        return;
+      }
+
+      section.classList.add('is-armed');
+      section.classList.remove('is-visible');
+      revealedSections.delete(section);
+      resetStagger(section, getConfig(section));
+    };
+
     const getStaggerTargets = (section: HTMLElement, config: AnimateConfig): HTMLElement[] => {
       const selector = config.staggerTarget;
 
@@ -331,15 +345,7 @@ export default function ScrollFadeEffect() {
         return;
       }
 
-      sections.forEach((section) => {
-        const config = getConfig(section);
-        if (!config.repeat) {
-          section.classList.remove('is-visible');
-          revealedSections.delete(section);
-        }
-        resetStagger(section, config);
-      });
-
+      sections.forEach(prepareSection);
       setupObserver();
     };
 
@@ -355,6 +361,8 @@ export default function ScrollFadeEffect() {
         showSectionImmediately(section);
         return;
       }
+
+      prepareSection(section);
 
       if (!observer) {
         setupObserver();
