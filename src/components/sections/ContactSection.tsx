@@ -61,9 +61,9 @@ export default function ContactSection({ locale, contacts, contactIcons }: Props
                     </svg>
                   </span>
                 )}
-                {showLabel && (
-                  <span className="contact-label">{resolveLocalizedText(contact.label, locale)}</span>
-                )}
+                <span className={showLabel ? 'contact-label' : 'visually-hidden'}>
+                  {resolveLocalizedText(contact.label, locale)}{' '}
+                </span>
                 <span className="contact-value">{contact.displayValue ?? contact.value}</span>
               </a>
             </li>

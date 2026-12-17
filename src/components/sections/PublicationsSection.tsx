@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import './PublicationsSection.css';
 import {
+  fallbackLang,
   otherPresentations,
   publicationSectionContent,
   resolveLocalizedText,
@@ -24,7 +25,7 @@ export default function PublicationsSection({ locale, publications, selfName }: 
   const renderItems = (list: Publication[]) =>
     list.map((pub, pubIndex) => (
       <article className="publication-item" data-animate-item key={pubIndex}>
-        <h3 className="pub-title">{resolveLocalizedText(pub.title, locale)}</h3>
+        <h3 className="pub-title" lang={fallbackLang(pub.title, locale)}>{resolveLocalizedText(pub.title, locale)}</h3>
         <p className="pub-authors">
           {pub.authors.map((author, index) => (
             <Fragment key={index}>
@@ -34,15 +35,28 @@ export default function PublicationsSection({ locale, publications, selfName }: 
           ))}
         </p>
         <p className="pub-meta">
-          <span className="pub-venue">{resolveLocalizedText(pub.venue, locale)}</span>
-          {pub.type && <span className="pub-type">{resolveLocalizedText(pub.type, locale)}</span>}
+          <span className="pub-venue" lang={fallbackLang(pub.venue, locale)}>{resolveLocalizedText(pub.venue, locale)}</span>
+          {pub.type && (
+            <span className="pub-type" lang={fallbackLang(pub.type, locale)}>
+              {resolveLocalizedText(pub.type, locale)}
+            </span>
+          )}
         </p>
-        {pub.note && <p className="pub-note">{resolveLocalizedText(pub.note, locale)}</p>}
+        {pub.note && (
+          <p className="pub-note" lang={fallbackLang(pub.note, locale)}>
+            {resolveLocalizedText(pub.note, locale)}
+          </p>
+        )}
         {pub.links && pub.links.length > 0 && (
           <ul className="pub-links">
             {pub.links.map((link, linkIndex) => (
               <li key={linkIndex}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  lang={fallbackLang(link.label, locale)}
+                >
                   {resolveLocalizedText(link.label, locale)}
                 </a>
               </li>
