@@ -485,7 +485,7 @@ export const contacts: Contact[] = [
     href: 'https://atcoder.jp/users/oreomori',
     newTab: true,
     icon: 'atcoder',
-    showLabel: false,
+    showLabel: true,
   },
   {
     label: {
@@ -497,6 +497,6 @@ export const contacts: Contact[] = [
     href: 'https://www.kaggle.com/reokambayashi',
     newTab: true,
     icon: 'kaggle',
-    showLabel: false,
+    showLabel: true,
   },
 ];
