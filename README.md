@@ -1,91 +1,14 @@
-# 研究者プロフィールサイト
+# 神林励旺のホームページ
 
-Next.js(App Router・静的エクスポート)で作った研究者向けの静的サイトです。日本語を既定表示にしつつ、英語版を `/en` に分けて公開できます。
+東北大学大学院情報科学研究科 修士課程1年、神林励旺の個人ページのソースです。研究分野は自然言語処理です。
 
-## セットアップ
+- 日本語版: https://reo-kambayashi.github.io/
+- 英語版: https://reo-kambayashi.github.io/en/
 
-1. Node.js 22 以上を用意します。
-2. 依存関係をインストールします。
+ページには、プロフィール、研究発表（学会発表とその他の発表）、受賞、実績、学歴と職歴、連絡先を載せています。
 
-   ```bash
-   npm install
-   ```
+## 更新のしかた
 
-3. 開発サーバを起動します。
+ページの文章や発表、経歴などのデータは `src/data/profile.ts` にまとめてあるので、ここを直します。`npm install` のあと `npm run dev` を実行すると、http://localhost:3000 で確認できます。`main` に push すると、GitHub Actions（`.github/workflows/deploy.yml`）がビルドして GitHub Pages に公開します。
 
-   ```bash
-   npm run dev
-   ```
-
-   既定では `http://localhost:3000` で確認できます。
-
-## 主な編集ポイント
-
-- [`src/data/profile.ts`](./src/data/profile.ts)
-  プロフィール本文、発表、受賞、経歴、連絡先、日英文言を管理します。
-- [`src/app/(ja)/page.tsx`](<./src/app/(ja)/page.tsx>)
-  日本語版 `/` のページを管理します。
-- [`src/app/(en)/en/page.tsx`](<./src/app/(en)/en/page.tsx>)
-  英語版 `/en` のページを管理します。
-- [`src/components/ProfilePage.tsx`](./src/components/ProfilePage.tsx)
-  プロフィールページのセクション構成を管理します。
-- [`src/components/SiteChrome.tsx`](./src/components/SiteChrome.tsx) / [`src/styles/global.css`](./src/styles/global.css)
-  全体レイアウト、ページ内ナビゲーション、言語切替 UI、デザイントークンを管理します。
-- [`src/components/sections/`](./src/components/sections/)
-  各セクションの見た目と locale ごとの表示ロジックを管理します(`<Name>.tsx` + `<Name>.css`)。
-
-## 現在の構成
-
-- `HeroSection`
-  氏名、所属、研究分野を表示する導入部です。
-- `AboutSection`
-  プロフィール文と所属研究グループを表示します。
-- `PublicationsSection`
-  研究発表一覧と関連リンクを表示します。
-- `AwardsSection`
-  受賞情報と賞状画像を表示します。
-- `EducationSection`
-  経歴を縦タイムラインで表示します。
-- `ContactSection`
-  メールと X の連絡先を表示します。
-
-## 多言語データの扱い
-
-- 表示文言は `LocalizedText = { ja: string; en?: string }` で管理します。
-- 英語版では `en` があればそれを使い、なければ `ja` を表示します。
-- 発表名や受賞名のように日本語のまま見せたい項目は、`en` を省略してください。
-- 共有 UI 文言やメタ情報も `src/data/profile.ts` に集約しています。
-
-## データ構造のメモ
-
-- `siteMeta`
-  ページタイトルと説明文の日英テキストです。
-- `profileSummary`
-  ヒーロー領域の基本情報です。
-- `about`
-  プロフィール本文と所属研究グループ情報です。
-- `publications`
-  タイトル、著者、会議名、発表形式、外部リンクを持ちます。
-- `awards`
-  受賞名、対象発表、受賞結果、賞状画像を持ちます。
-- `educationHistory`
-  `period` と `description` で経歴を管理します。
-- `contacts`
-  表示ラベル、値、リンク先、アイコン種別を管理します。
-
-## ビルド / プレビュー
-
-```bash
-npm run build      # 静的サイトを out/ に生成
-npx serve out      # 生成物をローカル配信して最終確認
-```
-
-## デザイン方針
-
-- 白と青を基調にし、グラデーション・影・過剰な装飾は使わない
-- 情報は短く静かに見せ、研究者サイトらしい読みやすさを優先する
-- 日本語版を基準にしつつ、英語版でも同じ情報構造を保つ
-
-## デプロイ
-
-生成される `out/` を GitHub Pages、Netlify、Vercel など任意の静的ホスティングに配置してください。GitHub Pages では `/` が日本語版、`/en` が英語版として配信されます(`main` への push で `.github/workflows/deploy.yml` が自動デプロイします)。
+開発の決まりは `AGENTS.md` にまとめています。
