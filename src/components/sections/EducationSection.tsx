@@ -15,16 +15,17 @@ type Props = {
 
 type TimelineEntry = {
   period: LocalizedText;
+  current?: boolean;
   title: LocalizedText;
   notes: LocalizedText[];
 };
 
 function Timeline({ locale, entries }: { locale: Locale; entries: TimelineEntry[] }) {
-  // Data is newest first; the timeline reads oldest to newest and highlights the last item.
+  // Data is newest first; the timeline reads oldest to newest and highlights items marked current.
   return (
     <ol className="timeline">
       {[...entries].reverse().map((entry, index) => (
-        <li key={index} className="timeline-item" data-animate-item>
+        <li key={index} className={entry.current ? 'timeline-item timeline-item--current' : 'timeline-item'} data-animate-item>
           <div className="timeline-marker" aria-hidden="true">
             <span className="timeline-dot"></span>
           </div>
@@ -47,11 +48,13 @@ export default function EducationSection({ locale, educationHistory }: Props) {
   const heading = resolveLocalizedText(educationSectionContent.heading, locale);
   const educationEntries = educationHistory.map((history) => ({
     period: history.period,
+    current: history.current,
     title: history.description,
     notes: [],
   }));
   const workEntries = workHistory.map((work) => ({
     period: work.period,
+    current: work.current,
     title: work.organization,
     notes: [work.role, work.description].filter((note) => note !== undefined),
   }));

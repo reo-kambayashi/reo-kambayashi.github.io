@@ -384,6 +384,7 @@ export const educationHistory: Education[] = [
       ja: '2026年4月-現在',
       en: 'Apr 2026-Present',
     },
+    current: true,
     description: {
       ja: '東北大学大学院情報科学研究科 システム情報科学専攻 修士課程',
       en: "Master's Program, Department of System Information Sciences, Graduate School of Information Sciences, Tohoku University",
@@ -418,6 +419,7 @@ export const workHistory: WorkExperience[] = [
       ja: '2026年11月-現在',
       en: 'Nov 2026-Present',
     },
+    current: true,
     organization: {
       ja: 'フューチャー株式会社',
       en: 'Future Corporation',
@@ -446,6 +448,7 @@ export const workHistory: WorkExperience[] = [
       ja: '2025年4月-現在',
       en: 'Apr 2025-Present',
     },
+    current: true,
     organization: {
       ja: 'マシンラーニング・ソリューションズ株式会社',
       en: 'Machine Learning Solutions Inc.',
