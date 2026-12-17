@@ -204,7 +204,7 @@ export const otherPresentations: Publication[] = [
     },
     authors: ['神林 励旺'],
     venue: {
-      ja: '東北大学 電気・情報 技術連携フォーラム2026（東北大学 電気通信研究所、2026年10月22日）',
+      ja: '東北大学電気・情報技術連携フォーラム2026（東北大学 電気通信研究所、2026年10月22日）',
       en: 'Tohoku University Electrical and Information Technology Collaboration Forum 2026 (Research Institute of Electrical Communication, Tohoku University, October 22, 2026)',
     },
     type: {
@@ -213,15 +213,15 @@ export const otherPresentations: Publication[] = [
     },
     note: {
       ja: '人工知能エレクトロニクス卓越大学院プログラム（AIE）学生ポスター発表',
-      en: 'Student poster presentation, Graduate Program in Artificial Intelligence Electronics (AIE)',
+      en: 'Student poster presentation, WISE Program for AI Electronics (AIE)',
     },
     links: [
       {
         label: {
-          ja: 'ポスター発表一覧',
-          en: 'Poster presentation list',
+          ja: 'ポスター・デモ展示',
+          en: 'Poster and demo exhibits',
         },
-        href: 'https://www.forum.riec.tohoku.ac.jp/2026/event_poster',
+        href: 'https://www.forum.riec.tohoku.ac.jp/2026/event_poster/',
       },
     ],
   },
