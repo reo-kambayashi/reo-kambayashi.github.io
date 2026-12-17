@@ -208,7 +208,7 @@ export default function ScrollFadeEffect() {
       resetStagger(section, getConfig(section));
     };
 
-    const getStaggerTargets =(section: HTMLElement, config: AnimateConfig): HTMLElement[] => {
+    const getStaggerTargets = (section: HTMLElement, config: AnimateConfig): HTMLElement[] => {
       const selector = config.staggerTarget;
 
       if (!selector) {
