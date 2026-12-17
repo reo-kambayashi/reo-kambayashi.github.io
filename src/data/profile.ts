@@ -320,7 +320,22 @@ export const educationHistory: Education[] = [
 ];
 
 // Newest first, like educationHistory.
-export const workHistory: WorkExperience[] = [];
+export const workHistory: WorkExperience[] = [
+  {
+    period: {
+      ja: '2026年8月-2026年9月',
+      en: 'Aug 2026-Sep 2026',
+    },
+    organization: {
+      ja: 'フューチャー株式会社',
+      en: 'Future Corporation',
+    },
+    role: {
+      ja: 'FUTURE SUMMER INTERNSHIP 2026 Engineer Camp',
+      en: 'FUTURE SUMMER INTERNSHIP 2026 Engineer Camp',
+    },
+  },
+];
 
 export const contactSectionContent = {
   heading: {
