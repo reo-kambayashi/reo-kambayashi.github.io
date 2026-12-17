@@ -43,7 +43,7 @@
 .pub-authors strong {
   font-weight: 700;
   color: var(--text-strong);
-  background: linear-gradient(transparent 60%, var(--accent-light) 60%);
+  background: var(--accent-light);
   padding: 0 0.15em;
   margin: 0 -0.15em;
 }

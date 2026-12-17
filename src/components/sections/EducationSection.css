@@ -26,13 +26,7 @@
   bottom: 0.5rem;
   left: calc(var(--timeline-axis) + (var(--timeline-marker-size) / 2) - 0.5px);
   width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    var(--border) 15%,
-    var(--border) 85%,
-    transparent 100%
-  );
+  background: var(--border);
 }
 
 .timeline-item {
