@@ -1,0 +1,23 @@
+.about-copy {
+  font-size: clamp(1rem, 0.94rem + 0.26vw, 1.18rem);
+  line-height: 1.92;
+  color: var(--text);
+}
+
+.about-copy a {
+  white-space: nowrap;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 480px) {
+  .about-copy {
+    font-size: 1rem;
+    line-height: 1.84;
+  }
+
+  .about-copy a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
