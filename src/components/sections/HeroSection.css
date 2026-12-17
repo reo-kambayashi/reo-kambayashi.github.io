@@ -25,9 +25,9 @@
 
 .hero-kicker {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -40,7 +40,6 @@
   letter-spacing: -0.02em;
   color: var(--text-strong);
   margin: 0 0 clamp(0.6rem, 1.5vw, 0.9rem);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .hero-affiliation {
