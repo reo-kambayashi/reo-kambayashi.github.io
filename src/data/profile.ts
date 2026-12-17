@@ -151,6 +151,10 @@ export const publicationSectionContent = {
     ja: '、',
     en: ', ',
   },
+  otherHeading: {
+    ja: 'その他の発表',
+    en: 'Other presentations',
+  },
 };
 
 export const publications: Publication[] = [
@@ -189,6 +193,37 @@ export const publications: Publication[] = [
       ja: 'ポスター発表',
       en: 'Poster presentation',
     },
+  },
+];
+
+export const otherPresentations: Publication[] = [
+  {
+    title: {
+      ja: 'LLM は違うモダリティの同じ概念をどのように扱っているのか',
+      en: 'How Do LLMs Represent the Same Concept Across Different Modalities?',
+    },
+    authors: ['神林 励旺'],
+    venue: {
+      ja: '東北大学電気・情報技術連携フォーラム2026（東北大学 電気通信研究所、2026年10月22日）',
+      en: 'Tohoku University Electrical and Information Technology Collaboration Forum 2026 (Research Institute of Electrical Communication, Tohoku University, October 22, 2026)',
+    },
+    type: {
+      ja: 'ポスター発表',
+      en: 'Poster presentation',
+    },
+    note: {
+      ja: '人工知能エレクトロニクス卓越大学院プログラム（AIE）学生ポスター発表',
+      en: 'Student poster presentation, WISE Program for AI Electronics (AIE)',
+    },
+    links: [
+      {
+        label: {
+          ja: 'ポスター・デモ展示',
+          en: 'Poster and demo exhibits',
+        },
+        href: 'https://www.forum.riec.tohoku.ac.jp/2026/event_poster/',
+      },
+    ],
   },
 ];
 

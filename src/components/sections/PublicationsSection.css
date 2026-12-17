@@ -3,6 +3,12 @@
   flex-direction: column;
 }
 
+.pub-subheading {
+  margin: clamp(1.8rem, 3vw, 2.6rem) 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .publication-item {
   display: grid;
   gap: 0.5rem;
